@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Screen - default</title>
+<style>
+  /* Tokens: mirror src/theme/tokens.ts + themes.ts. Names map 1:1 (surfaceAlt -> --surface-alt). */
+  :root {
+    --bg: #F6F7F9; --surface: #FFFFFF; --surface-alt: #EEF1F5; --text: #0F172A; --text-muted: #5B6577;
+    --border: #E2E6EC; --accent: #2563EB; --on-accent: #FFFFFF; --ok: #16A34A; --warn: #D97706; --danger: #DC2626;
+    --xs: 4px; --sm: 8px; --md: 12px; --lg: 16px; --xl: 24px; --xxl: 32px; --xxxl: 48px;
+    --r-sm: 8px; --r-md: 12px; --r-lg: 20px; --r-pill: 999px;
+    --safe-top: 47px; --safe-bottom: 34px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0B0F17; --surface: #141A24; --surface-alt: #1C2430; --text: #F1F5F9; --text-muted: #94A3B8;
+      --border: #263042; --accent: #60A5FA; --on-accent: #0B0F17; --ok: #4ADE80; --warn: #FBBF24; --danger: #F87171; }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 390px; height: 844px; overflow: hidden; position: relative; background: var(--bg); color: var(--text);
+    font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums; }
+  .display { font-size: 34px; line-height: 40px; font-weight: 700; }
+  .title { font-size: 22px; line-height: 28px; font-weight: 700; }
+  .headline { font-size: 17px; line-height: 22px; font-weight: 600; }
+  .body { font-size: 15px; line-height: 21px; }
+  .label { font-size: 13px; line-height: 18px; font-weight: 600; }
+  .caption { font-size: 12px; line-height: 16px; color: var(--text-muted); }
+  .screen { padding: calc(var(--safe-top) + var(--lg)) var(--lg) var(--safe-bottom);
+    display: flex; flex-direction: column; gap: var(--xl); }
+  /* Screen-specific styles below: tokens only, no raw values. */
+</style>
+</head>
+<body>
+<main class="screen">
+  <header>
+    <p class="caption">Context line</p>
+    <h1 class="title">Screen title</h1>
+  </header>
+  <!-- Sections here. Mark invented data: <span data-placeholder>...</span> -->
+</main>
+</body>
+</html>

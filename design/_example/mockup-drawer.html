@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Home - drawer open</title>
+<style>
+  :root {
+    --bg: #F6F7F9; --surface: #FFFFFF; --surface-alt: #EEF1F5; --text: #0F172A; --text-muted: #5B6577;
+    --border: #E2E6EC; --accent: #2563EB; --on-accent: #FFFFFF; --ok: #16A34A; --warn: #D97706; --danger: #DC2626;
+    --sm: 8px; --md: 12px; --lg: 16px; --xl: 24px; --r-md: 12px; --r-lg: 20px; --r-pill: 999px; --safe-bottom: 34px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0B0F17; --surface: #141A24; --surface-alt: #1C2430; --text: #F1F5F9; --text-muted: #94A3B8;
+      --border: #263042; --accent: #60A5FA; --on-accent: #0B0F17; --ok: #4ADE80; --warn: #FBBF24; --danger: #F87171; }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 390px; height: 844px; overflow: hidden; position: relative; color: var(--text);
+    font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums; }
+  /* Base screen reused as the layer under the backdrop: no duplicated markup. */
+  .under { position: absolute; inset: 0; width: 390px; height: 844px; border: 0; }
+  .backdrop { position: absolute; inset: 0; background: rgb(0 0 0 / 0.45); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface);
+    border-radius: var(--r-lg) var(--r-lg) 0 0; padding: var(--sm) var(--lg) calc(var(--safe-bottom) + var(--lg));
+    display: flex; flex-direction: column; gap: var(--lg); }
+  .handle { width: 36px; height: 5px; border-radius: var(--r-pill); background: var(--border); align-self: center; }
+  .title { font-size: 22px; line-height: 28px; font-weight: 700; }
+  .body { font-size: 15px; line-height: 21px; }
+  .label { font-size: 13px; line-height: 18px; font-weight: 600; }
+  .caption { font-size: 12px; line-height: 16px; color: var(--text-muted); }
+  .art { height: 128px; border-radius: var(--r-md); background: var(--surface-alt); display: grid; place-items: center; }
+  .chart { background: var(--surface-alt); border-radius: var(--r-md); padding: var(--md); display: grid; gap: var(--sm); }
+  .row { display: flex; justify-content: space-between; align-items: baseline; }
+</style>
+</head>
+<body>
+<!-- Pipeline sample: all data is placeholder, not from data/*.json. -->
+<iframe class="under" src="mockup.html" inert tabindex="-1" aria-hidden="true"></iframe>
+<div class="backdrop"></div>
+<section class="sheet" role="dialog" aria-label="Mechanic tip">
+  <div class="handle"></div>
+  <p class="label" style="color: var(--accent)">Mechanic tip</p>
+  <h2 class="title">Check tyre pressure when the tyres are cold</h2>
+  <p class="body">Pressure rises after driving. Measure before your first trip of the day and use the values from the
+    sticker inside the driver's door, not the number on the tyre wall.</p>
+  <div class="art" aria-label="Illustration: tyre gauge">
+    <svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true">
+      <circle cx="44" cy="44" r="36" fill="none" stroke="var(--text-muted)" stroke-width="10"/>
+      <circle cx="44" cy="44" r="18" fill="none" stroke="var(--text-muted)" stroke-width="4"/>
+      <line x1="44" y1="44" x2="64" y2="26" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="chart" aria-label="Running costs, last 6 months, 2 340 PLN total">
+    <div class="row"><span class="label">Running costs · 6 months</span><span class="caption">2 340 PLN</span></div>
+    <svg viewBox="0 0 330 104" height="104" aria-hidden="true">
+      <g fill="var(--accent)">
+        <rect x="8" y="56" width="36" height="28" rx="6"/><rect x="62" y="40" width="36" height="44" rx="6"/>
+        <rect x="116" y="64" width="36" height="20" rx="6"/><rect x="170" y="8" width="36" height="76" rx="6"/>
+        <rect x="224" y="48" width="36" height="36" rx="6"/><rect x="278" y="36" width="36" height="48" rx="6"/>
+      </g>
+      <g fill="var(--text-muted)" font-size="11" text-anchor="middle">
+        <text x="26" y="100">Jul</text><text x="80" y="100">Aug</text><text x="134" y="100">Sep</text>
+        <text x="188" y="100">Oct</text><text x="242" y="100">Nov</text><text x="296" y="100">Dec</text>
+      </g>
+    </svg>
+  </div>
+</section>
+</body>
+</html>

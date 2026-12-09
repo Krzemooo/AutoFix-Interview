@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Home - default</title>
+<style>
+  /* Tokens: mirror src/theme/tokens.ts + themes.ts (same names, same values). */
+  :root {
+    --bg: #F6F7F9; --surface: #FFFFFF; --surface-alt: #EEF1F5; --text: #0F172A; --text-muted: #5B6577;
+    --border: #E2E6EC; --accent: #2563EB; --on-accent: #FFFFFF; --ok: #16A34A; --warn: #D97706; --danger: #DC2626;
+    --xs: 4px; --sm: 8px; --md: 12px; --lg: 16px; --xl: 24px; --xxl: 32px;
+    --r-sm: 8px; --r-md: 12px; --r-lg: 20px; --r-pill: 999px;
+    --safe-top: 47px; --safe-bottom: 34px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0B0F17; --surface: #141A24; --surface-alt: #1C2430; --text: #F1F5F9; --text-muted: #94A3B8;
+      --border: #263042; --accent: #60A5FA; --on-accent: #0B0F17; --ok: #4ADE80; --warn: #FBBF24; --danger: #F87171; }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 390px; height: 844px; overflow: hidden; position: relative; background: var(--bg); color: var(--text);
+    font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums; }
+  .display { font-size: 34px; line-height: 40px; font-weight: 700; }
+  .title { font-size: 22px; line-height: 28px; font-weight: 700; }
+  .headline { font-size: 17px; line-height: 22px; font-weight: 600; }
+  .body { font-size: 15px; line-height: 21px; }
+  .label { font-size: 13px; line-height: 18px; font-weight: 600; }
+  .caption { font-size: 12px; line-height: 16px; color: var(--text-muted); }
+  .screen { padding: calc(var(--safe-top) + var(--lg)) var(--lg) 0; display: flex; flex-direction: column; gap: var(--xl); }
+  .hero { display: flex; align-items: center; gap: var(--lg); background: var(--surface); border-radius: var(--r-lg); padding: var(--lg); }
+  .gauge { position: relative; width: 96px; height: 96px; flex: none; }
+  .gauge b { position: absolute; inset: 0; display: grid; place-items: center; }
+  .chips { display: flex; gap: var(--sm); }
+  .chip { min-height: 44px; padding: 0 var(--lg); border-radius: var(--r-pill); border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); display: grid; place-items: center; }
+  .chip[aria-selected="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .list { display: flex; flex-direction: column; gap: var(--md); }
+  .card { background: var(--surface); border-radius: var(--r-md); padding: var(--lg); display: grid; gap: var(--sm);
+    border-left: 4px solid var(--status); }
+  .card[data-status="ok"] { --status: var(--ok); }
+  .card[data-status="soon"] { --status: var(--warn); }
+  .card[data-status="overdue"] { --status: var(--danger); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: var(--sm); }
+  .pill { color: var(--status); font-size: 13px; font-weight: 600; }
+  .btn { min-height: 44px; padding: 0 var(--lg); border-radius: var(--r-pill); border: 1px solid var(--border);
+    background: transparent; color: var(--text); font: inherit; font-weight: 600; }
+  .cta { position: absolute; left: var(--lg); right: var(--lg); bottom: calc(var(--safe-bottom) + var(--sm));
+    min-height: 52px; border: 0; border-radius: var(--r-pill); background: var(--accent); color: var(--on-accent);
+    font: inherit; font-size: 17px; font-weight: 600; }
+</style>
+</head>
+<body>
+<!-- Pipeline sample: all data is placeholder, not from data/*.json. -->
+<main class="screen">
+  <header>
+    <p class="caption">Skoda Octavia III · 2014 · 187 420 km</p>
+    <h1 class="title">My car: what needs attention</h1>
+  </header>
+  <section class="hero" aria-label="Car health 62 of 100">
+    <svg class="gauge" viewBox="0 0 96 96" aria-hidden="true">
+      <circle cx="48" cy="48" r="40" fill="none" stroke="var(--surface-alt)" stroke-width="10"/>
+      <circle cx="48" cy="48" r="40" fill="none" stroke="var(--warn)" stroke-width="10" stroke-linecap="round"
+        stroke-dasharray="156 251" transform="rotate(-90 48 48)"/>
+      <text x="48" y="56" text-anchor="middle" font-size="26" font-weight="700" fill="var(--text)">62</text>
+    </svg>
+    <div>
+      <p class="headline">1 overdue, 1 soon</p>
+      <p class="body" style="color: var(--text-muted)">Start with the insurance: it expired 3 days ago.</p>
+    </div>
+  </section>
+  <nav class="chips" role="tablist">
+    <span class="chip label" role="tab" aria-selected="true">All · 3</span>
+    <span class="chip label" role="tab" aria-selected="false">Urgent · 2</span>
+  </nav>
+  <section class="list">
+    <article class="card" data-status="overdue">
+      <div class="row"><p class="headline">Insurance (OC)</p><span class="pill">● 3 days overdue</span></div>
+      <p class="caption">Due 6 Dec 2026 · last renewed 6 Dec 2025</p>
+      <div class="row"><span></span><button class="btn">Mark as done</button></div>
+    </article>
+    <article class="card" data-status="soon">
+      <div class="row"><p class="headline">Oil change</p><span class="pill">▲ in 12 days</span></div>
+      <p class="caption">Due 21 Dec 2026 or at 190 000 km</p>
+      <div class="row"><button class="btn">Find parts</button><button class="btn">Mark as done</button></div>
+    </article>
+    <article class="card" data-status="ok">
+      <div class="row"><p class="headline">Technical inspection</p><span class="pill">✓ in 143 days</span></div>
+      <p class="caption">Due 1 May 2027</p>
+    </article>
+  </section>
+</main>
+<button class="cta">Mechanic tip</button>
+</body>
+</html>
