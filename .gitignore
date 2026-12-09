@@ -41,3 +41,6 @@ example
 # generated native folders
 /ios
 /android
+
+# design: third-party inspiration screenshots (kept local, not redistributed)
+design/*/inspiration/
