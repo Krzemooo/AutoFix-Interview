@@ -1,0 +1,54 @@
+{
+  "referenceDate": "2026-12-09",
+  "vehicle": {
+    "id": "octavia-rs-2020",
+    "make": "Skoda",
+    "model": "Octavia RS",
+    "year": 2020,
+    "plate": "WX 12345",
+    "mileageKm": 148200,
+    "modelKey": "octavia-rs"
+  },
+  "maintenance": [
+    {
+      "id": "tires",
+      "type": "tires",
+      "label": "Winter tires",
+      "needsParts": true,
+      "dueDate": "2026-11-01",
+      "intervalMonths": 12
+    },
+    {
+      "id": "insurance",
+      "type": "insurance",
+      "label": "Insurance",
+      "needsParts": false,
+      "dueDate": "2026-12-20",
+      "intervalMonths": 12
+    },
+    {
+      "id": "oil",
+      "type": "oil",
+      "label": "Oil change",
+      "needsParts": true,
+      "dueKm": 150000,
+      "intervalKm": 15000
+    },
+    {
+      "id": "brakes",
+      "type": "brakes",
+      "label": "Brake pads",
+      "needsParts": true,
+      "dueKm": 160000,
+      "intervalKm": 30000
+    },
+    {
+      "id": "inspection",
+      "type": "inspection",
+      "label": "Inspection",
+      "needsParts": false,
+      "dueDate": "2027-05-14",
+      "intervalMonths": 12
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "winter-check",
+    "date": "2026-12-18",
+    "scope": "Winter check",
+    "workshop": "AutoFix Warsaw",
+    "type": "tires"
+  },
+  {
+    "id": "oil-change",
+    "date": "2027-01-12",
+    "scope": "Oil change",
+    "workshop": "AutoFix Warsaw",
+    "type": "oil"
+  }
+]

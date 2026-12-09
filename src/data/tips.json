@@ -1,0 +1,50 @@
+[
+  {
+    "id": "tire-pressure-cold",
+    "title": "Check tire pressure",
+    "body": "Cold air lowers tire pressure by about 0.1 bar for every 10 °C drop. Check it once the winter tires are on, with cold tires.",
+    "image": "tire-pressure"
+  },
+  {
+    "id": "wiper-blades",
+    "title": "Replace worn wiper blades",
+    "body": "Streaks and chattering mean the rubber is worn. Blades last about 6 to 12 months, so swap them before the first frost.",
+    "image": "wipers"
+  },
+  {
+    "id": "battery-cold",
+    "title": "Mind the battery in the cold",
+    "body": "A cold battery delivers much less starting power. If the engine cranks slowly in the morning, have the battery tested before it fails.",
+    "image": "battery"
+  },
+  {
+    "id": "oil-level",
+    "title": "Check the oil level monthly",
+    "body": "Park on level ground and wait a few minutes after switching off. The level should sit between the min and max marks on the dipstick.",
+    "image": "oil"
+  },
+  {
+    "id": "tread-depth",
+    "title": "Watch the tread depth",
+    "body": "Winter tires lose much of their grip on snow below 4 mm of tread, well before the 1.6 mm legal minimum. Measure it at a few points.",
+    "image": "tire-pressure"
+  },
+  {
+    "id": "washer-fluid",
+    "title": "Switch to winter washer fluid",
+    "body": "Summer fluid freezes in the lines and can crack the reservoir. Top up with fluid rated for at least -20 °C before frosty nights.",
+    "image": "wipers"
+  },
+  {
+    "id": "short-trips",
+    "title": "Short trips drain the battery",
+    "body": "Short drives with heating and lights on do not fully recharge the battery. Take a longer drive of half an hour or more once a week.",
+    "image": "battery"
+  },
+  {
+    "id": "oil-interval",
+    "title": "Do not stretch oil changes",
+    "body": "Oil ages even when you drive little. Change it at the mileage interval or once a year, whichever comes first.",
+    "image": "oil"
+  }
+]

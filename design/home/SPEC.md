@@ -39,9 +39,9 @@ All values are sample data ("today" = 2026-12-09). Invented: second visit, tip i
 
 ## Motion & haptics
 - Enter: car, vehicle box, visits, tiles with `FadeInDown.springify()` + `motion.stagger`; hotspots pop in after the car.
-- "Done": `haptics.success()`; tile turns OK and reorders (`LinearTransition.springify()`), hotspot shrinks, bell count drops.
+- "Done": `haptics.success()`; tile turns OK and slides to its new place (`LinearTransition.springify()`), hotspot shrinks, bell count drops.
 - Bell: `haptics.select()`; scrolls to Maintenance and pulses the urgent tiles once.
-- Tip button: `haptics.open()`; sheet opens with `motion.spring.sheet`. Closes by swipe down, backdrop tap, close button; `haptics.close()`.
+- Tip button: `haptics.open()`; sheet opens with eased timing (`motion.sheetDuration`, no overshoot). Closes by swipe down, backdrop tap, close button; `haptics.close()`.
 - Sheet content staggers in; bars grow with `motion.spring.chart` + stagger. "Next tip": `haptics.select()`, text and illustration cross-fade.
 - Pressables scale with `motion.spring.press`. Reduce motion: `ReduceMotion.System`, fades only.
 
@@ -63,7 +63,7 @@ All values are sample data ("today" = 2026-12-09). Invented: second visit, tip i
 - [ ] One hotspot per maintenance item at the model's map position; soon/overdue ones are enlarged with icon + tag.
 - [ ] Bell shows the count of soon + overdue items, no badge at 0; tap scrolls to Maintenance, pulses urgent tiles, one haptic.
 - [ ] Tiles sorted overdue → soon → ok; only urgent tiles show "Done"; cart only on tires, oil, brakes.
-- [ ] "Done" turns the tile OK, shrinks its hotspot, lowers the bell count, reorders with a spring; one success haptic.
+- [ ] "Done" turns the tile OK, shrinks its hotspot, lowers the bell count, tiles slide to their new order; one success haptic.
 - [ ] Tip button opens the sheet (`02-drawer.png`) with a spring + haptic; swipe down, backdrop and close button dismiss it + haptic.
 - [ ] Every open shows a different tip than the last one; "Next tip" swaps title, body and illustration without repeating.
 - [ ] Chart: 6 bars from `costSeries`, values above, current month in `accent`, zero month shows a stub; bars animate in.
@@ -76,3 +76,6 @@ All values are sample data ("today" = 2026-12-09). Invented: second visit, tip i
 ## Deviations
 | Date | Item | Spec says | Built | Why | Type |
 |---|---|---|---|---|---|
+| 2026-12-09 | Maintenance grid | mockup shows 4 tiles (no Inspection tile) | one tile per item: 5 tiles, Inspection uses the `wrench` icon, odd last tile sits alone in its row | data has 5 items and the car already shows 5 hotspots; tiles must match | minor |
+| 2026-12-09 | Visits row scroll | row clipped at the left content edge (16 pt) | horizontal scroll is full-bleed; cards snap to the 16 pt inset | identical at rest; cards no longer cut off at an invisible edge while swiping | minor |
+| 2026-12-09 | Motion feel | springs (`motion.spring.*`), drawer on `motion.spring.sheet`, content rises with `FadeInDown` | drawer on eased timing (out-cubic, `motion.sheetDuration` 520 ms), no overshoot; all springs near critically damped; drawer content fades only; press scale 0.98 | user asked for no jump when the drawer opens, subtle motion everywhere | minor, user decision |
