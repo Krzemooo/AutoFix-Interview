@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Home - drawer (mechanic tip)</title>
+<style>
+  /* Tokens: same set as mockup.html (src/theme/tokens.ts), plus backdrop and chart colours. Light only. */
+  :root {
+    --bg: #F2F3F5; --surface: #FFFFFF; --surface-alt: #ECEEF1; --text: #14161B; --text-muted: #5E6573;
+    --border: #E3E6EA; --accent: #FF6A00; --on-accent: #14161B; --accent-soft: #FFEBD9; --accent-text: #B54A00;
+    --solid: #14161B; --on-solid: #FFFFFF; --backdrop: rgba(20,22,27,.55); --handle: #C9CED6; --chart-bar: #9AA3B0; --chart-axis: #C9CED6;
+    --xs: 4px; --sm: 8px; --md: 12px; --lg: 16px; --xl: 24px; --xxl: 32px; --xxxl: 48px;
+    --r-sm: 8px; --r-md: 12px; --r-lg: 20px; --r-xl: 32px; --r-pill: 999px;
+    --touch: 44px; --safe-top: 47px; --safe-bottom: 34px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 390px; height: 844px; overflow: hidden; position: relative; background: var(--bg); color: var(--text);
+    font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums; }
+  button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: default; }
+  svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .title { font-size: 22px; line-height: 28px; font-weight: 700; }
+  .headline { font-size: 17px; line-height: 22px; font-weight: 600; }
+  .body { font-size: 15px; line-height: 21px; }
+  .label { font-size: 13px; line-height: 18px; font-weight: 600; }
+  .caption { font-size: 12px; line-height: 16px; color: var(--text-muted); }
+
+  .under { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .backdrop { position: absolute; inset: 0; background: var(--backdrop); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); border-radius: var(--r-xl) var(--r-xl) 0 0;
+    padding: var(--sm) var(--lg) calc(var(--safe-bottom) + var(--sm)); display: grid; gap: var(--lg); }
+  .grabber { width: 36px; height: 5px; border-radius: var(--r-pill); background: var(--handle); justify-self: center; }
+  .head { display: flex; align-items: center; gap: var(--md); }
+  .head .grow { flex: 1; display: grid; gap: 2px; }
+  .tile { width: var(--touch); height: var(--touch); border-radius: var(--r-md); background: var(--accent); color: var(--on-accent); display: grid; place-items: center; flex: none; }
+  .close { width: var(--touch); height: var(--touch); border-radius: var(--r-pill); background: var(--surface-alt); display: grid; place-items: center; flex: none; }
+  .close svg.i { width: 18px; height: 18px; }
+
+  .art { border-radius: var(--r-lg); background: var(--accent-soft); overflow: hidden; }
+  .art svg { display: block; width: 100%; height: auto; }
+  .a-tire { fill: var(--solid); } .a-rim { fill: var(--surface); } .a-hub { fill: var(--handle); }
+  .a-spoke { fill: none; stroke: var(--handle); stroke-width: 6; stroke-linecap: round; }
+  .a-tread { fill: none; stroke: var(--text-muted); stroke-width: 3; stroke-dasharray: 5 7; }
+  .a-ground { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; opacity: .4; }
+  .a-gauge { fill: var(--surface); stroke: var(--solid); stroke-width: 5; }
+  .a-tick { fill: none; stroke: var(--text-muted); stroke-width: 2.5; stroke-linecap: round; }
+  .a-arc { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; }
+  .a-needle { fill: none; stroke: var(--solid); stroke-width: 4; stroke-linecap: round; }
+  .a-hose { fill: none; stroke: var(--solid); stroke-width: 5; stroke-linecap: round; }
+  .a-text { fill: var(--text); font-size: 13px; font-weight: 700; text-anchor: middle; }
+
+  .chart { background: var(--bg); border-radius: var(--r-lg); padding: var(--lg); display: grid; gap: var(--sm); }
+  .chart .top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--sm); }
+  .legend { display: inline-flex; align-items: center; gap: var(--xs); }
+  .legend i { width: var(--sm); height: var(--sm); border-radius: var(--r-pill); background: var(--accent); }
+  .bars { display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; height: 124px; border-bottom: 1.5px solid var(--chart-axis); }
+  .bar { display: grid; gap: var(--xs); justify-items: center; align-content: end; height: 100%; }
+  .bar i { width: 64%; height: calc(var(--v) / var(--max) * 100px); min-height: 3px; border-radius: var(--r-sm) var(--r-sm) 0 0; background: var(--chart-bar); }
+  .bar[data-current] i { background: var(--accent); }
+  .bar[data-current] .label { color: var(--accent-text); }
+  .months { display: grid; grid-template-columns: repeat(6, 1fr); text-align: center; }
+  .months [data-current] { color: var(--accent-text); font-weight: 700; }
+  .btn { min-height: 48px; border-radius: var(--r-pill); display: flex; align-items: center; justify-content: center; gap: var(--sm);
+    font-size: 17px; font-weight: 600; background: var(--solid); color: var(--on-solid); }
+  .btn svg.i { width: 20px; height: 20px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V18h6v-1.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+  </defs>
+</svg>
+
+<iframe class="under" src="mockup.html" inert tabindex="-1" aria-hidden="true"></iframe>
+<div class="backdrop"></div>
+
+<section class="sheet" role="dialog" aria-label="Mechanic tip">
+  <span class="grabber" aria-hidden="true"></span>
+
+  <div class="head">
+    <span class="tile"><svg class="i"><use href="#bulb"/></svg></span>
+    <div class="grow"><p class="caption">Mechanic tip</p><h2 class="headline">Check tire pressure</h2></div>
+    <button class="close" aria-label="Close"><svg class="i"><use href="#x"/></svg></button>
+  </div>
+
+  <!-- Image: one illustration per tip (tips.json "image" key). -->
+  <figure class="art" aria-label="Illustration: tire with a pressure gauge">
+    <svg viewBox="0 0 358 120" aria-hidden="true">
+      <path class="a-ground" d="M24 104h310"/>
+      <circle class="a-tire" cx="104" cy="60" r="44"/><circle class="a-tread" cx="104" cy="60" r="37"/>
+      <circle class="a-rim" cx="104" cy="60" r="26"/>
+      <path class="a-spoke" d="M104 60V38M104 60l21-7M104 60l13 18M104 60l-13 18M104 60l-21-7"/>
+      <circle class="a-hub" cx="104" cy="60" r="7"/>
+      <path class="a-hose" d="M146 74c30 14 50 12 72-6"/>
+      <circle class="a-gauge" cx="252" cy="58" r="36"/>
+      <path class="a-tick" d="M228 58h6M270 58h6M252 34v6M235 41l4 4M269 41l-4 4"/>
+      <path class="a-arc" d="M231 70a24 24 0 0 1 9-33"/>
+      <path class="a-needle" d="M252 58l-13-13"/>
+      <circle class="a-tire" cx="252" cy="58" r="4"/>
+      <text class="a-text" x="252" y="80">2.2 bar</text>
+    </svg>
+  </figure>
+
+  <p class="body">Cold air lowers tire pressure by about 0.1 bar for every 10 °C drop. Check it once the winter tires are on, with cold tires.</p>
+
+  <section class="chart" aria-label="Running costs, last 6 months: 2 600 PLN in total, highest 1 250 PLN in November">
+    <div class="top">
+      <div><p class="caption">Running costs · last 6 months</p><p class="title">2 600 PLN</p></div>
+      <p class="caption legend"><i></i>This month</p>
+    </div>
+    <div class="bars" style="--max: 1250" aria-hidden="true">
+      <div class="bar" style="--v: 180"><span class="label">180</span><i></i></div>
+      <div class="bar" style="--v: 0"><span class="label">0</span><i></i></div>
+      <div class="bar" style="--v: 640"><span class="label">640</span><i></i></div>
+      <div class="bar" style="--v: 220"><span class="label">220</span><i></i></div>
+      <div class="bar" style="--v: 1250"><span class="label">1 250</span><i></i></div>
+      <div class="bar" style="--v: 310" data-current><span class="label">310</span><i></i></div>
+    </div>
+    <div class="months caption" aria-hidden="true">
+      <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span data-current>Dec</span>
+    </div>
+  </section>
+
+  <button class="btn" aria-label="Next tip"><svg class="i"><use href="#next"/></svg>Next tip</button>
+</section>
+</body>
+</html>
