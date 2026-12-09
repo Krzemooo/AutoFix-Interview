@@ -3,13 +3,12 @@
 ## Staggered list
 ```tsx
 const enter = (i: number) =>
-  FadeInDown.springify().damping(18).stiffness(180)
+  FadeInDown.springify().damping(motion.spring.sheet.damping).stiffness(motion.spring.sheet.stiffness)
     .delay(Math.min(i, 6) * motion.stagger)
     .reduceMotion(ReduceMotion.System);
 
 {items.map((item, i) => (
-  <Animated.View key={item.id} entering={enter(i)} exiting={FadeOutLeft}
-    layout={LinearTransition.springify().reduceMotion(ReduceMotion.System)}>
+  <Animated.View key={item.id} entering={enter(i)}>
     <MaintenanceCard item={item} status={statusOf(item)} onDone={handleDone} />
   </Animated.View>
 ))}
@@ -24,10 +23,10 @@ const handleDone = (id: string) => {
 };
 ```
 
-## Custom initial values
-```tsx
-const enterUp = FadeInDown.springify().withInitialValues({ opacity: 0, translateY: 24 });
-```
+## Do not use `withInitialValues`
+Tested 2026-12-09 (Reanimated 4.7.1): an entering animation with `withInitialValues` on an item
+breaks its later `layout` transition (tile stays in place) and made the dynamically sized drawer jitter.
+Use the builder defaults (`FadeInDown`, `ZoomIn`) instead.
 
 ## Conditional extras with reduce motion
 ```tsx

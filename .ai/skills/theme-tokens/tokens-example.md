@@ -15,12 +15,12 @@ export const typography = {
 } as const;
 
 export const motion = {
-  spring: { sheet: { damping: 18, stiffness: 180 }, press: { damping: 15, stiffness: 300 },
-            chart: { damping: 14, stiffness: 120 } },
-  stagger: 60,
+  spring: { sheet: { damping: 32, stiffness: 256 }, press: { damping: 36, stiffness: 400 },
+            chart: { damping: 22, stiffness: 140 }, pop: { damping: 26, stiffness: 220 } },
+  stagger: 50, pressScale: 0.98, fadeDuration: 220, sheetDuration: 520,
 } as const;
 ```
-Spring values for `press` and `chart` are starting points — tune on device.
+All springs are near critically damped (zeta ≥ 0.85): subtle, no bounce. Source of truth: `src/theme/tokens.ts`.
 
 ## `themes.ts`
 ```ts

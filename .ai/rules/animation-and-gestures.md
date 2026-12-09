@@ -10,9 +10,11 @@
 - Check docs for "Available from 4.8" — Expo Go ships 4.7.1.
 
 ## Springs
-- Parameters only from tokens in `theme/tokens.ts` → `motion.spring.*` (e.g. `sheet: { damping: 18, stiffness: 180 }`),
-  stagger from `motion.stagger` (60 ms). No magic numbers in components.
-- On gesture release pass velocity: `withSpring(target, { ...motion.spring.sheet, velocity })`.
+- Parameters only from tokens in `theme/tokens.ts` → `motion.spring.*` (e.g. `sheet: { damping: 32, stiffness: 256 }`),
+  stagger from `motion.stagger` (50 ms). No magic numbers in components.
+- Motion is subtle (user decision): springs near critically damped, zeta = damping / (2·√stiffness) ≥ 0.85,
+  no visible overshoot. Press scale `motion.pressScale` (0.98). Never `withInitialValues` (breaks layout transitions).
+- Drawer open/close: `withTiming` + `Easing.out(Easing.cubic)`, `motion.sheetDuration`; never a spring (no jump).
 - Spring instead of `withTiming` wherever an element "has mass" (sheet, cards, bars, press scale).
 
 ```tsx
