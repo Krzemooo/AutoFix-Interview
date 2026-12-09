@@ -31,7 +31,7 @@ node design/tools/export.mjs design/<screen> --out /tmp/x   # anywhere else (pre
 file design/<screen>/*.png     # every PNG: 780 x 1688
 ```
 - `read` at least one PNG per state and compare with the accepted preview.
-- List the images in `SPEC.md` frontmatter `images:`; light set is required, dark set recommended.
+- List the images in `SPEC.md` frontmatter `images:`. Light set only: the app has no dark theme (`--dark` is unused).
 - Commit mockups, PNGs and `SPEC.md` together.
 
 ## Troubleshooting

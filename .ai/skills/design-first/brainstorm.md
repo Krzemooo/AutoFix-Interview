@@ -13,7 +13,7 @@ The user decides, the agent proposes and builds. Short loops, visible results, w
 3. **Inspirations:** apps, screenshots, links. What exactly to take from each (layout, density, a component)?
 4. **Brand:** colors, fonts, tone of copy, or keep the current tokens?
 5. **Components:** wanted (gauge, chips, cards, sheet) and unwanted ones?
-6. **Constraints:** one-handed use, dark mode, accessibility, copy length, platform specifics.
+6. **Constraints:** one-handed use, accessibility, copy length, platform specifics (light theme only).
 
 ## Collect inputs
 - Save user images to `design/<screen>/inspiration/NN-<source>.png`; list links in `SPEC.md` Purpose.
@@ -40,7 +40,7 @@ The user decides, the agent proposes and builds. Short loops, visible results, w
 - Delete `drafts/` on acceptance; the decision log keeps the why.
 
 ## Acceptance
-- Summarize the final view in 3-5 bullets, show light and dark previews, list all states.
+- Summarize the final view in 3-5 bullets, show the preview of every state.
 - Accepted only on an explicit "yes / accepted" from the user. Silence or "looks ok-ish" is not acceptance.
 - Then: `status: accepted`, `accepted: <date>` in `SPEC.md` → [export.md](export.md).
 

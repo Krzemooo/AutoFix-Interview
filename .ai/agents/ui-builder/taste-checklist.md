@@ -17,7 +17,7 @@ Answer "yes/no" for every item. Fix every "no" before hand-off.
 - [ ] Within 1 second it is clear what is most urgent.
 - [ ] Status = color + icon + text.
 - [ ] One primary CTA in the accent color.
-- [ ] Light and dark both look intentional, contrast ≥ 4.5:1.
+- [ ] Light theme looks intentional, contrast ≥ 4.5:1; no dark theme added.
 
 ## Motion and touch
 - [ ] Elements enter with springy stagger, no "snap" at the end.

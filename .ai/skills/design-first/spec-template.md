@@ -20,7 +20,7 @@ images: [01-default.png, 02-drawer.png]
 - **Layout & hierarchy:** top-to-bottom order, what is first/second/background, the fold, primary CTA.
 - **Components:** each block → future component, props, tokens used (`surface`, `lg`, `headline`).
 - **States & variants:** one line per state with its PNG; status variants (ok / soon / overdue);
-  empty, long text, large system font, dark mode.
+  empty, long text, large system font.
 - **Motion & haptics:** springs (`motion.spring.*`), stagger, gestures, haptic per event
   ([rules/haptics.md](../../rules/haptics.md)). Mockups are static, so this text is the only source.
 - **Accessibility:** roles, labels, touch targets, contrast, reduce motion, reading order.
@@ -35,7 +35,7 @@ images: [01-default.png, 02-drawer.png]
 ## Acceptance criteria rules
 - Each item is observable and pass/fail, checked by a test, a screenshot compare, or a device check.
 - Reference the PNG or token, not adjectives.
-- Cover: content, hierarchy, every state, interactions, haptics, accessibility, dark mode.
+- Cover: content, hierarchy, every state, interactions, haptics, accessibility.
 ```md
 - [ ] Overdue card shows red bar, "●" icon and "N days overdue" text (01-default.png).
 - [ ] "Urgent" filter shows only soon + overdue cards; selection haptic fires once.

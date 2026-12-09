@@ -27,20 +27,15 @@ Spring values for `press` and `chart` are starting points — tune on device.
 type ColorTokens = { bg: string; surface: string; surfaceAlt: string; text: string; textMuted: string;
   border: string; accent: string; onAccent: string; ok: string; warn: string; danger: string };
 
-export const themes = {
-  light: { bg: '#F6F7F9', surface: '#FFFFFF', surfaceAlt: '#EEF1F5', text: '#0F172A', textMuted: '#5B6577',
-    border: '#E2E6EC', accent: '#2563EB', onAccent: '#FFFFFF', ok: '#16A34A', warn: '#D97706', danger: '#DC2626' },
-  dark: { bg: '#0B0F17', surface: '#141A24', surfaceAlt: '#1C2430', text: '#F1F5F9', textMuted: '#94A3B8',
-    border: '#263042', accent: '#60A5FA', onAccent: '#0B0F17', ok: '#4ADE80', warn: '#FBBF24', danger: '#F87171' },
-} satisfies Record<'light' | 'dark', ColorTokens>;
+export const colors = { bg: '#F2F3F5', surface: '#FFFFFF', surfaceAlt: '#ECEEF1', text: '#14161B', textMuted: '#5E6573',
+  border: '#E3E6EA', accent: '#FF6A00', onAccent: '#14161B', ok: '#15803D', warn: '#A16207', danger: '#B91C1C',
+} satisfies ColorTokens;
 ```
-Colors are an example — verify contrast before use.
+Values come from the accepted mockups in `design/home/`; copy the rest of their `:root` tokens too.
 
 ## `useTheme.ts`
 ```ts
 export function useTheme() {
-  const scheme = useColorScheme();
-  const colors = themes[scheme === 'dark' ? 'dark' : 'light'];
-  return { colors, spacing, radii, typography, motion };
+  return { colors, spacing, radii, typography, motion }; // light only, no useColorScheme
 }
 ```

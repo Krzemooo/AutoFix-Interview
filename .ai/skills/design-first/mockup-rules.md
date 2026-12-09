@@ -17,7 +17,7 @@ Start from `design/_template/mockup.html` (tokens, type classes, device frame al
 | `spacing.lg` | `--lg` (`--xs` … `--xxxl`) |
 | `radii.md` | `--r-md` (`--r-sm` … `--r-pill`) |
 | `typography.headline` | class `.headline` (`.display` … `.caption`) |
-- Light values in `:root`, dark in `@media (prefers-color-scheme: dark)`; same keys in both.
+- Light only: all values in `:root`; no `prefers-color-scheme` block (the app has no dark theme).
 - New token needed? Add it to `:root` and to `SPEC.md` Implementation notes as a token proposal.
 
 ## States
@@ -48,6 +48,6 @@ Start from `design/_template/mockup.html` (tokens, type classes, device frame al
 - Every interactive element: `min-height: 44px`, a real `<button>` / `role`, an `aria-label` if no text.
 - Status = color + icon + text, never color alone.
 - One primary CTA (`--accent`) per view; max 3 type levels per card.
-- Text contrast >= 4.5:1 in light and dark.
+- Text contrast >= 4.5:1.
 - Section gaps (`--xl`, `--xxl`) larger than in-card gaps (`--sm`, `--md`).
 - Check the fold: the main answer is visible without scrolling at 390x844.

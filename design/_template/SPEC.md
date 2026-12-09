@@ -37,7 +37,7 @@ Selectors needed: <`getHealthScore(items, today)`, ...>
 |---|---|---|---|
 | default | `mockup.html` | `01-default.png` | <...> |
 
-- Also covered: <empty, long text, large font, dark mode>
+- Also covered: <empty, long text, large font>
 
 ## Motion & haptics
 - <Element>: <spring `motion.spring.x` / stagger `motion.stagger`>; haptic <type> on <event>.
@@ -45,7 +45,7 @@ Selectors needed: <`getHealthScore(items, today)`, ...>
 
 ## Accessibility
 - Roles and labels: <pressable → accessibilityRole + label>
-- Touch targets >= 44x44 pt; contrast >= 4.5:1 light and dark; reading order: <...>
+- Touch targets >= 44x44 pt; contrast >= 4.5:1; reading order: <...>
 
 ## Implementation notes
 - Files: <`features/<f>/...`, `components/...`, `domain/...`>
@@ -53,7 +53,7 @@ Selectors needed: <`getHealthScore(items, today)`, ...>
 
 ## Acceptance criteria
 - [ ] <Observable, pass/fail item referencing a PNG or token>
-- [ ] <Every state matches its PNG in light and dark>
+- [ ] <Every state matches its PNG>
 - [ ] <Every pressable >= 44x44 pt with accessibilityLabel>
 
 ## Open questions

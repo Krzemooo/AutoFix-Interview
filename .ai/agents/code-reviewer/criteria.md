@@ -26,7 +26,7 @@
 
 ## A11y and UI
 - Missing `accessibilityRole`/`accessibilityLabel` on pressables; target < 44 pt without `hitSlop`.
-- Status shown by color only; no dark mode; color literals.
+- Status shown by color only; a dark theme or `useColorScheme` (app is light only); color literals.
 - Chart without a text alternative (`accessibilityLabel` with a summary).
 
 ## Dependencies

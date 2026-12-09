@@ -12,13 +12,13 @@ Token shape inspired by Ignite (`colors / spacing / typography / timing / theme`
 ```
 src/theme/
   tokens.ts     # palette, spacing, radii, typography, motion (theme-independent)
-  themes.ts     # light / dark semantic color sets (same keys)
-  useTheme.ts   # useColorScheme() → { colors, spacing, radii, typography, motion }
+  themes.ts     # the single (light) semantic color set
+  useTheme.ts   # { colors, spacing, radii, typography, motion }; no useColorScheme
 ```
 
 ## Rules
 - Two levels: raw `palette` (hue scale) → semantic `colors` (`bg`, `text`, `danger`…). Components use only semantic.
-- `light` and `dark` have identical keys — enforce with `satisfies Record<ThemeName, ColorTokens>`.
+- One light color set, typed as `ColorTokens`; no dark theme (see [rules/theme-and-ui.md](../../rules/theme-and-ui.md)).
 - Spacing on a 4 pt grid; typography as named variants, never ad-hoc sizes.
 - Motion tokens (`motion.spring.*`, `motion.stagger`) are part of the theme → consistent feel everywhere.
 - Export objects `as const`; derive types (`type SpaceKey = keyof typeof spacing`).

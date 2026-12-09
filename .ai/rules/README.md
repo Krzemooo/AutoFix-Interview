@@ -10,5 +10,5 @@ Read all of them before the first code change. Rule vs skill conflict → the ru
 | [typescript.md](typescript.md) | strict, no `any`, domain types, discriminated unions, imports |
 | [animation-and-gestures.md](animation-and-gestures.md) | Reanimated 4, worklets, springs, Gesture Handler 3, reduce motion |
 | [haptics.md](haptics.md) | haptic moments and types, Android, simulator |
-| [theme-and-ui.md](theme-and-ui.md) | tokens, hierarchy, dark/light, safe area, touch targets |
+| [theme-and-ui.md](theme-and-ui.md) | tokens, hierarchy, light-only theme, safe area, touch targets |
 | [code-style.md](code-style.md) | naming, component size, comments, commits |

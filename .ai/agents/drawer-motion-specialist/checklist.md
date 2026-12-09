@@ -13,7 +13,7 @@ Check on iOS simulator and Android emulator; haptics on a physical phone.
 
 ## Content
 - [ ] Image (`expo-image`) has a fixed size → no layout jump; `contentFit="cover"`.
-- [ ] Chart grows with a staggered spring after opening; labels readable in dark mode.
+- [ ] Chart grows with a staggered spring after opening; labels readable.
 - [ ] Elements cascade in (`motion.stagger`), no jerk at the end.
 
 ## Haptics

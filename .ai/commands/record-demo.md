@@ -11,7 +11,6 @@ description: Use to record the 30-60 s demo video of the app on the iOS simulato
 3. "Mark as done" on one card → layout animation.
 4. Open the drawer → tip, image, chart bars growing.
 5. Close with a swipe; reopen → a different tip; close via backdrop.
-6. Optional: toggle dark mode, repeat one shot.
 
 ## iOS simulator
 ```bash

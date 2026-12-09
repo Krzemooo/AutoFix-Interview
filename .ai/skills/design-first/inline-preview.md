@@ -15,7 +15,7 @@ await tab.screenshot();
 ```
 - After an edit: `await tab.reload(); await tab.screenshot();` in one cell.
 - Other state: `await tab.goto("file:///<repo>/design/<screen>/mockup-drawer.html")`.
-- Dark mode: `colorScheme: "dark"` (applies to all WebKit tabs; last call wins).
+- Always `colorScheme: "light"`: the app has no dark theme.
 - Use an absolute `file://` path. Done: `await browser.close({ name: "design" })`.
 - Inspect values when the user asks "why": `await tab.styles(".card")`, `await tab.box(".cta")`.
 
@@ -38,5 +38,5 @@ Never preview into the screen folder before acceptance (no PNGs there until acce
 
 ## Presenting
 - One image per message turn, captioned: `Round N: <what changed>. <one closed question>`.
-- Before asking for acceptance: show every state in light and dark.
+- Before asking for acceptance: show every state.
 - If the render differs from intent (clipping, overflow), fix it before showing it.

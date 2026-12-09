@@ -2,7 +2,7 @@
 
 ## Tokens (`src/theme/tokens.ts`)
 - Semantic colors, not hue names: `bg`, `surface`, `surfaceAlt`, `text`, `textMuted`, `border`,
-  `accent`, `onAccent`, `ok`, `warn`, `danger`. Two sets: `light`, `dark`.
+  `accent`, `onAccent`, `ok`, `warn`, `danger`. One set: light only.
 - Spacing on a 4 pt grid: `xs 4, sm 8, md 12, lg 16, xl 24, xxl 32, xxxl 48`.
 - Radii: `sm 8, md 12, lg 20, pill 999`.
 - Typography as variants: `display, title, headline, body, label, caption` (size + lineHeight + weight).
@@ -18,11 +18,10 @@
 - Numbers (km, PLN, days): `fontVariant: ['tabular-nums']`; format with `Intl.NumberFormat`.
 - Spacing: larger between sections (`xl`/`xxl`) than inside a card (`sm`/`md`).
 
-## Dark / light
-- `useTheme()` hook built on `useColorScheme()`; never `if (dark)` with a hex in a component.
-- `app.json`: `userInterfaceStyle: "automatic"` `[UNVERIFIED value in SDK 58 template]`.
-- Check both modes before hand-off: text contrast ≥ 4.5:1, statuses readable on `surface`.
-- Chart and illustration must work on both backgrounds.
+## Light only
+- The app is always light and ignores system dark mode (decision in `design/home/SPEC.md`). Never add a dark theme.
+- `app.json`: `userInterfaceStyle: "light"`. `useTheme()` returns the single colour set; no `useColorScheme()`.
+- Never a raw hex in a component; text contrast ≥ 4.5:1, statuses readable on `surface`.
 
 ## Safe area and touch
 - `react-native-safe-area-context`: `useSafeAreaInsets()`; sheet bottom gets `paddingBottom: insets.bottom`.

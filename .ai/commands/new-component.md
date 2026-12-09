@@ -13,7 +13,7 @@ argument-hint: <ComponentName> <features/x | components> <short purpose>
    - `type <ComponentName>Props = { ... }` with domain types, named export.
    - Styles from `useTheme()` tokens only; `StyleSheet.create` at the bottom.
    - Pressable? Spring press scale, `accessibilityRole`, `accessibilityLabel`, target ≥ 44 pt, haptics via `@/lib/haptics`.
-5. Handle states: empty, long text, large font, dark mode.
+5. Handle states: empty, long text, large font.
 6. If it has logic → move it into `domain/` as a pure function and test it.
 7. `npx tsc --noEmit`.
 8. Go through [agents/ui-builder/taste-checklist.md](../agents/ui-builder/taste-checklist.md).

@@ -6,7 +6,7 @@
    never in the view.
 2. **Sketch the hierarchy** (in your head or the PR, not in code). What is first, second, background.
    One primary CTA.
-3. **Static first.** Build the layout with tokens, no animation. Check light and dark.
+3. **Static first.** Build the layout with tokens, no animation. Light theme only.
 4. **Split into components.** Primitives (`Text`, `Card`, `Pill`) in `components/`, screen parts in `features/<x>/`.
 5. **States.** Empty (nothing urgent), many items, long texts (`numberOfLines`), large system font.
 6. **Interactions.** Pressable + spring press scale, haptics via `@/lib/haptics`, a11y role/label.

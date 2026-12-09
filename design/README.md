@@ -17,7 +17,7 @@ design/
     mockup.html           # default state
     mockup-<state>.html   # drawer, modal-<name>, empty, overdue, ...
     01-default.png        # exported after acceptance, 780x1688
-    02-<state>.png        # one per extra state; -dark suffix for dark mode
+    02-<state>.png        # one per extra state
     SPEC.md               # status, spec, acceptance criteria, decision log, deviations
     inspiration/          # optional: user references
 ```
@@ -39,7 +39,6 @@ cp -R design/_template design/<screen-name>
 ## Export PNGs (after acceptance)
 ```bash
 node design/tools/export.mjs design/<screen-name>          # light
-node design/tools/export.mjs design/<screen-name> --dark   # dark
 ```
 Needs Node >= 22 and a local Chrome (`$CHROME_PATH` overrides the lookup).
 Details: [export.md](../.ai/skills/design-first/export.md).

@@ -5,7 +5,7 @@ Score each task criterion 0–3 (0 missing, 1 weak, 2 good, 3 standout). Target 
 ## 1. Taste and details
 - [ ] Typography: ≤ 3 levels per card, consistent variants, tabular numbers, no clipping.
 - [ ] Spacing: 4 pt grid, sections clearly separated, equal paddings, aligned edges.
-- [ ] Color: semantic tokens, one accent, status = color + icon + text, dark mode intentional.
+- [ ] Color: semantic tokens, one accent, status = color + icon + text, light only.
 - [ ] Hierarchy: most urgent item obvious within 1 s; one primary CTA.
 - [ ] Details: icons one set/weight, rounded corners consistent, empty states designed.
 
