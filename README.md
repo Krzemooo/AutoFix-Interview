@@ -9,8 +9,6 @@ No backend, no login: sample data lives in local JSON.
 
 https://github.com/user-attachments/assets/682cd550-a755-4bca-8b8b-83aa3e866737
 
-Source file: [.rec/2026-12-09 12-52-48.mov](.rec/2026-12-09%2012-52-48.mov)
-
 ## Run it in a simulator or emulator
 
 Requirements: Node 22.13+, 24.3+ or 26+ (not 23/25), Xcode with an iOS simulator and/or Android Studio with an emulator.
@@ -78,7 +76,7 @@ src/
 ## AI workflow
 
 Full session export with prompts and answers: [docs/ai-session.html](docs/ai-session.html)
-(17 MB, download and open in a browser; GitHub does not render HTML files).
+(21 MB, download and open in a browser with internet access; GitHub does not render HTML files).
 
 - **Tools:** omp agent harness with Claude Opus as the main agent and parallel Opus sub-agents.
 - **Research and rules first:** a sub-agent researched the current Expo SDK 58 stack and what runs in Expo Go.
@@ -93,6 +91,10 @@ Full session export with prompts and answers: [docs/ai-session.html](docs/ai-ses
   - Design calls I overruled: no health score ring, no filter, no second "attention" box, a drawn SVG car instead of a photo.
 
 ## What's next
+
+**Before continuing the work:** fix the open findings of the pre-hand-off audit first:
+[docs/audit/2026-12-09-full.md](docs/audit/2026-12-09-full.md) (status-pill contrast, screen-reader modality of the drawer,
+public git history and the tracked recording, Android run, then the minor items). New features start after that.
 
 - Real AI layer: tips from an LLM with the car's data as context (tool use), plus evaluations of answer accuracy.
 - Telemetry and analytics (Crashlytics, PostHog): do "Done" and "Find parts" actually help drivers?
