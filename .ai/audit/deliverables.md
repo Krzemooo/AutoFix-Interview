@@ -21,7 +21,7 @@ All items are required unless marked optional.
 
 ## Demo video
 - [ ] 30–60 s recording following [commands/record-demo.md](../commands/record-demo.md).
-- [ ] Shows: entering animation, statuses, filter, mark as done, drawer open/close, tip change, chart.
+- [ ] Shows: entering animation, hotspots, bell, Done, drawer open/close, Next tip, chart.
 - [ ] Linked or attached (README link or file in the repo if small).
 
 ## AI session export (mandatory)

@@ -6,10 +6,10 @@ description: Use to record the 30-60 s demo video of the app on the iOS simulato
 # /record-demo
 
 ## Script (30–60 s)
-1. Cold-ish start: home screen entering animation (hero + staggered cards).
-2. Point at statuses (overdue / soon / ok); tap the "Urgent" filter, then "All".
-3. "Mark as done" on one card → layout animation.
-4. Open the drawer → tip, image, chart bars growing.
+1. Cold-ish start: home screen entering animation (car, hotspots, vehicle card, tiles).
+2. Point at the hotspots (overdue / soon / ok) and the bell; tap the bell → scroll + pulse.
+3. "Done" on one urgent tile → tile turns OK and slides, hotspot shrinks, bell count drops.
+4. Tip button → drawer: tip, illustration, chart bars growing; tap "Next tip" twice.
 5. Close with a swipe; reopen → a different tip; close via backdrop.
 
 ## iOS simulator
