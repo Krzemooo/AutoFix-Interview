@@ -73,6 +73,9 @@ src/
 
 ## AI workflow
 
+Full session export with prompts and answers: [docs/ai-session.html](docs/ai-session.html)
+(17 MB, download and open in a browser; GitHub does not render HTML files).
+
 - **Tools:** omp agent harness with Claude Opus as the main agent and parallel Opus sub-agents.
 - **Research and rules first:** a sub-agent researched the current Expo SDK 58 stack and what runs in Expo Go.
   From that I built `.ai/` (rules, agents, skills, commands, hooks, audit checklists), so every agent works with the same verified versions and conventions ([AGENTS.md](AGENTS.md)).
