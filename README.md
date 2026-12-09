@@ -48,6 +48,8 @@ Springs are close to critically damped (no bounce), the chart bars grow in a sta
 
 ## Technical decisions
 
+Every decision with its problem, options and reasoning: [adr/](adr/README.md). Summary:
+
 - **Drawer:** `@gorhom/bottom-sheet` `BottomSheetModal` with dynamic sizing, on Reanimated 4.7.1 + Gesture Handler 3.3 (the versions Expo Go 58 ships).
   It floods the logs with a known warning ([#2785](https://github.com/gorhom/react-native-bottom-sheet/issues/2785)); it is silenced in `src/app/_layout.tsx`.
 - **Chart and illustrations:** hand-written `react-native-svg` + Reanimated. `victory-native` needs a Skia version that Expo Go does not include.
