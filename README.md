@@ -5,6 +5,8 @@ No backend, no login: sample data lives in local JSON.
 
 <img src="design/home/01-default.png" alt="Home screen" width="260"> <img src="design/home/02-drawer.png" alt="Mechanic tip drawer" width="260">
 
+**Demo video (55 s, iOS simulator):** [.rec/2026-12-09 12-52-48.mov](.rec/2026-12-09%2012-52-48.mov)
+
 ## Run it in a simulator or emulator
 
 Requirements: Node 22.13+, 24.3+ or 26+ (not 23/25), Xcode with an iOS simulator and/or Android Studio with an emulator.
